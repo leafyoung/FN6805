@@ -89,6 +89,19 @@ expected_failure_pattern() {
   esac
 }
 
+# 20-simple_calc reads two values with cin and exits 1 (see the code comment
+# "non-zero: the program failed") the moment either read fails - which is
+# every run here, because stdin is /dev/null and cin >> x hits EOF at once.
+# That is the correct, intended behaviour (it matches lec01's "non-zero
+# return = failure" convention, and the paired lec02 slide), not a crash;
+# without this the smoke test misreports it as a failure on every run.
+expected_exit_code() {
+  case "$1" in
+    20-simple_calc) echo 1 ;;
+    *) echo '' ;;
+  esac
+}
+
 # --- wasm target (CPPBox classroom parity) -----------------------------------
 #
 # The CPPBox teaching IDE (~/devv/fin/classroom) compiles and runs student code
@@ -429,7 +442,8 @@ run_project() { # run_project <project> <binary> <log>
 #     exception, failed assert;
 #   * a timeout means the program hung, or waited on input we did not feed;
 #   * a plain non-zero exit counts as a failure, because no example here is
-#     meant to report an error status. Loosen this branch if one ever does.
+#     meant to report an error status - except 20-simple_calc under EOF stdin,
+#     allow-listed in expected_exit_code().
 PROJECT_STATUS=""
 PROJECT_DETAIL=""
 PROJECT_DURATION_MS=0
@@ -515,8 +529,14 @@ smoke_one_project() {
     PROJECT_STATUS="crash"
     PROJECT_DETAIL="killed by signal ${signal} ($(kill -l "$signal" 2>/dev/null || echo unknown))"
   else
-    PROJECT_STATUS="exit"
-    PROJECT_DETAIL="non-zero exit status ${code}"
+    local expected_code
+    expected_code="$(expected_exit_code "$project")"
+    if [[ -n "$expected_code" && "$code" == "$expected_code" ]]; then
+      PROJECT_STATUS="pass"
+    else
+      PROJECT_STATUS="exit"
+      PROJECT_DETAIL="non-zero exit status ${code}"
+    fi
   fi
 
   if [[ -n "$wasm_known" && "$PROJECT_STATUS" != pass && "$PROJECT_STATUS" != xpass_wasm ]]; then

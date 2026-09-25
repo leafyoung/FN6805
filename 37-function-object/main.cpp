@@ -1,3 +1,5 @@
+// https://github.com/leafyoung/FN6805/tree/main/37-function-object
+
 #include <cstdlib>
 #include <functional>
 #include <iostream>
