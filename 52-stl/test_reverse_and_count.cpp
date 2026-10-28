@@ -37,8 +37,9 @@ void test_count() {
   auto count_above_3_1 = count_if(v.begin(), v.end(), is_above_3);
   auto count_above_3_2 =
       count_if(v.begin(), v.end(), [](int i) { return i > 3; });
-  auto count_above_3_3 =
-      count_if(v.begin(), v.end(), bind(greater<int>(), _1, 3));
+  auto count_above_3_3 = count_if(
+      v.begin(), v.end(),
+      bind(greater<int>(), _1, 3)); // NOLINT(modernize-avoid-bind,modernize-use-transparent-functors) std::bind with explicit functor type is the lesson
 
   cout << count_above_3_1 << '\n';
   cout << count_above_3_2 << '\n';

@@ -32,7 +32,7 @@ void test_map() {
     ++value;
   }
   // use iterator
-  for (auto it = my_map.begin(); it != my_map.end(); ++it) {
+  for (auto it = my_map.begin(); it != my_map.end(); ++it) { // NOLINT(modernize-loop-convert) iterating via iterators is the lesson
     cout << it->first << ", " << it->second << '\n';
   }
 

@@ -10,7 +10,7 @@ bool isclose(double a, double b, int power) {
   return fabs(a / b - 1) < pow(10, power);
 }
 
-int get_payment_count(string ps) {
+int get_payment_count(const string& ps) {
   if (ps == "A") {
     return 1;
   } else if (ps == "S") {

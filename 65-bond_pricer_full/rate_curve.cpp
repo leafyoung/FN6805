@@ -9,7 +9,7 @@
 
 using namespace std;
 
-double _interpolate_inc(const vector<int> &xs, const vector<double> &ys,
+double interpolate_inc(const vector<int> &xs, const vector<double> &ys,
                         const int x0, const double ic_spread) {
   xs.size() != ys.size() ? throw logic_error("xs and ys must have same size")
                          : 0;
@@ -27,7 +27,7 @@ double _interpolate_inc(const vector<int> &xs, const vector<double> &ys,
   // use find_if
   // start at xs.begin() + 1 so i >= 0 even when x0 == xs[0]
   auto it = find_if(xs.begin() + 1, xs.end(), [x0](auto x) { return x0 <= x; });
-  int i = it - xs.begin() - 1;
+  int i = static_cast<int>(it - xs.begin() - 1);
   return ys[i] + ic_spread +
          (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) * (x0 - xs[i]);
 }
@@ -39,12 +39,12 @@ double interpolate(const vector<int> &xs, const vector<double> &ys,
   } else if (x0 > xs.back()) {
     return ys.back() + ic_spread;
   } else {
-    return _interpolate_inc(xs, ys, x0, ic_spread);
+    return interpolate_inc(xs, ys, x0, ic_spread);
   }
 }
 
 double get_df(const int start, const int end, const RateCurve &ic,
-              const int today, const double ic_spread) {
+              const int today, const double ic_spread) { // NOLINT(bugprone-easily-swappable-parameters) day-count/parameter pairs mirror the financial domain API
   start <= end ? 0 : throw logic_error("start must be less than end");
 
   vector<int> xs;

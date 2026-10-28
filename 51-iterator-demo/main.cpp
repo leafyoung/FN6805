@@ -66,7 +66,7 @@ int main() {
     list<int> lst{1, 2, 3};
 
     int i = 0;
-    for (auto it = lst.begin(); it != lst.end(); ++it) {
+    for (auto it = lst.begin(); it != lst.end(); ++it) { // NOLINT(modernize-loop-convert) pairing index with iterator is the lesson
       cout << i << ", " << *it << '\n';
       i++;
     }
@@ -98,7 +98,7 @@ int main() {
     cout << "list2:" << '\n';
     // use of external tracking variable i is better
     int i = 0;
-    auto const n_elem = static_cast<int>(ceil(lst.size() / 2.0));
+    auto const n_elem = static_cast<int>(ceil(static_cast<double>(lst.size()) / 2.0));
     for (auto it = lst.begin(); i < n_elem; ++i) {
       cout << *it << '\n';
       if (i + 1 < n_elem)

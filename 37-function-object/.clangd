@@ -1,0 +1,23 @@
+# clangd config for this example: match the Makefile build and tune
+# clang-tidy for teaching code. Docs: https://clangd.llvm.org/config
+CompileFlags:
+  Add: [-std=c++17, -Wall, -Wextra]
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
+  ClangTidy:
+    Add: [clang-diagnostic-*, clang-analyzer-*, bugprone-*, performance-*, modernize-*]
+    Remove:
+      # Rules that fight the lesson rather than find real bugs:
+      - modernize-use-trailing-return-type       # flags every int main() signature
+      - modernize-use-nodiscard                  # wants [[nodiscard]] everywhere
+      - modernize-avoid-c-arrays                 # raw arrays taught on purpose
+      - modernize-avoid-bind                     # std::bind + placeholders demonstrated
+      - performance-avoid-endl                   # std::endl used deliberately
+      - performance-enum-size                    # default int enum base is fine
+      - bugprone-easily-swappable-parameters     # adjacent same-type params are fine here
+      - bugprone-exception-escape                # console demos may let exceptions escape main
+      - bugprone-throwing-static-initialization  # const std::string globals are fine
+      - bugprone-derived-method-shadowing-base-method  # shadowing non-virtuals is demonstrated
+      - bugprone-crtp-constructor-accessibility  # CRTP ctors kept simple on purpose
+      - bugprone-random-generator-seed           # time-based seeding is the lesson

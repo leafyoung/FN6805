@@ -8,7 +8,7 @@
 #include <vector>
 using namespace std;
 
-double bond_price_zero(FixedRateBond frb, const int today, const RateCurve IC,
+double bond_price_zero(const FixedRateBond& frb, const int today, const RateCurve& IC,
                        double ic_spread) {
   if (today <= 0)
     throw logic_error("today > 0");
@@ -22,7 +22,8 @@ double bond_price_zero(FixedRateBond frb, const int today, const RateCurve IC,
   double dcf;
   int coupon_day = 0;
   for (int i = 0; i < n; i++) {
-    coupon_day = today + (i + 1.0) / payment_count * 365.0;
+    coupon_day =
+        today + static_cast<int>((i + 1.0) / payment_count * 365.0);
     df[i] = get_df(today, coupon_day, IC, today, ic_spread);
     dcf = df[i] * cf[i];
     pv += dcf;

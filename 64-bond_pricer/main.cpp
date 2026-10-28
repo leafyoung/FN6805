@@ -18,7 +18,7 @@ bool isclose(double a, double b, int power = -7) {
   return fabs(a / b - 1) < pow(10, power);
 }
 
-size_t get_payment_count(string ps) {
+size_t get_payment_count(const string& ps) {
   if (ps == "A") {
     return 1;
   }
@@ -48,18 +48,20 @@ auto bond_price_ytm(const FixedRateBond &frb) {
   // mac_duration yield.
 
   const size_t payment_count = get_payment_count(frb.ps);
-  const auto n = static_cast<size_t>(std::lround(frb.maturity * payment_count));
-  vector<double> cf(n, frb.coupon_rate / payment_count * frb.face_value);
+  const auto n =
+      static_cast<size_t>(std::lround(frb.maturity * static_cast<double>(payment_count)));
+  vector<double> cf(n, frb.coupon_rate / static_cast<double>(payment_count) * frb.face_value);
   vector<double> df(n, 0);
   cf.back() += frb.face_value;
   double pv = 0.0, dcf = 0.0, mac_duration = 0.0, convexity = 0.0;
-  const double unit_rate = (1.0 + frb.ytm / payment_count);
+  const double unit_rate = (1.0 + frb.ytm / static_cast<double>(payment_count));
   for (size_t i = 0; i < n; ++i) {
     df[i] = 1.0 / pow(unit_rate, i + 1);
     dcf = df[i] * cf[i];
     pv += dcf;
-    mac_duration += dcf * (i + 1) / payment_count;
-    convexity += dcf * (i + 2) * (i + 1);
+    mac_duration +=
+        dcf * static_cast<double>(i + 1) / static_cast<double>(payment_count);
+    convexity += dcf * static_cast<double>(i + 2) * static_cast<double>(i + 1);
   }
   mac_duration /= pv;
   convexity /= pv * pow(unit_rate, 2) * pow(payment_count, 2);
@@ -188,4 +190,4 @@ void test_bond_price_ytm() {
   cout << "====\n";
 }
 
-int main() { test_bond_price_ytm(); }
+int main() { test_bond_price_ytm(); } // NOLINT(bugprone-exception-escape) teaching main; let exceptions terminate

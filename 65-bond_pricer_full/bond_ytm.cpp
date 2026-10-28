@@ -9,7 +9,7 @@
 #include <vector>
 using namespace std;
 
-auto bond_price_ytm(FixedRateBond frb) {
+auto bond_price_ytm(const FixedRateBond& frb) {
   int payment_count = get_payment_count(frb.ps);
   int n = static_cast<int>(lround(frb.maturity * payment_count));
   vector<double> cf(n, frb.coupon_rate / payment_count * frb.face_value),
@@ -37,7 +37,7 @@ auto bond_price_ytm(FixedRateBond frb) {
   return make_tuple(pv, mac_duration, mod_duration, dv01, convexity);
 }
 
-auto test_print_bond_price_ytm(FixedRateBond frb) {
+auto test_print_bond_price_ytm(const FixedRateBond& frb) {
   auto [pv, mac_duration, mod_duration, dv01, convexity] = bond_price_ytm(frb);
   cout << "bond: " << frb.face_value << ", coupon: " << frb.coupon_rate
        << ", maturity: " << frb.maturity << ", ps: " << frb.ps

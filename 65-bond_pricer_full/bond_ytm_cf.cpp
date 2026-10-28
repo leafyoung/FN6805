@@ -12,7 +12,7 @@ using namespace std;
 
 auto cashflow_duration(const vector<double> &cf, double yield,
                        int payment_count) {
-  int n = cf.size();
+  int n = static_cast<int>(cf.size());
   vector<double> df(n, 0), dcf(n, 0), mac_duration_items(n, 0),
       convexity_items(n, 0);
   auto unit_rate = (1.0 + yield / payment_count);
@@ -68,7 +68,7 @@ cout << '\n';
   return make_tuple(pv, mac_duration, mod_duration, dv01, convexity);
 }
 
-auto bond_price_ytm_cf(FixedRateBond frb) {
+auto bond_price_ytm_cf(const FixedRateBond& frb) {
   int payment_count = get_payment_count(frb.ps);
   int n = static_cast<int>(lround(frb.maturity * payment_count));
   vector<double> cf(n, frb.coupon_rate / payment_count * frb.face_value);
@@ -83,7 +83,7 @@ auto bond_price_ytm_cf(FloatingRateBond frb) {
   vector<int> serial(n);
   iota(serial.begin(), serial.end(), 1);
   transform(serial.begin(), serial.end(), cf.begin(),
-            [&frb, &payment_count](const auto i) {
+            [&frb, &payment_count](const auto) {
               return (frb.ytm + frb.spread) / payment_count * frb.face_value; // annual spread, per period
             });
   if (!frb.is_loan) {
@@ -92,7 +92,7 @@ auto bond_price_ytm_cf(FloatingRateBond frb) {
   return cashflow_duration(cf, frb.ytm, payment_count);
 }
 
-auto bond_price_ytm_cf(AmortizationBond ab) {
+auto bond_price_ytm_cf(const AmortizationBond& ab) {
   int payment_count = get_payment_count(ab.ps);
   int n = static_cast<int>(lround(ab.maturity * payment_count));
   auto installment = ab.principal * (ab.yield / payment_count /
@@ -102,7 +102,7 @@ auto bond_price_ytm_cf(AmortizationBond ab) {
   return cashflow_duration(cf, ab.yield, payment_count);
 }
 
-auto test_bond_price_ytm_cf(FixedRateBond frb) {
+auto test_bond_price_ytm_cf(const FixedRateBond& frb) {
   cout << "FixedRatedBond:" << '\n';
   auto [pv, mac_duration, mod_duration, dv01, convexity] =
       bond_price_ytm_cf(frb);
@@ -115,7 +115,7 @@ auto test_bond_price_ytm_cf(FixedRateBond frb) {
   return make_tuple(pv, mac_duration, mod_duration, dv01, convexity);
 }
 
-auto test_bond_price_ytm_cf(FloatingRateBond frb) {
+auto test_bond_price_ytm_cf(const FloatingRateBond& frb) {
   cout << "FloatingRatedBond:" << '\n';
   auto [pv, mac_duration, mod_duration, dv01, convexity] =
       bond_price_ytm_cf(frb);
@@ -129,7 +129,7 @@ auto test_bond_price_ytm_cf(FloatingRateBond frb) {
   return make_tuple(pv, mac_duration, mod_duration, dv01, convexity);
 }
 
-auto test_bond_price_ytm_cf(AmortizationBond ab) {
+auto test_bond_price_ytm_cf(const AmortizationBond& ab) {
   cout << "AmortizationBond:" << '\n';
   auto [pv, mac_duration, mod_duration, dv01, convexity] =
       bond_price_ytm_cf(ab);

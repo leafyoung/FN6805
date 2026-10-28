@@ -72,13 +72,13 @@ int main() {
   {
     cout << "\nmove is copy for int:\n";
     int x = 3;
-    int y = std::move(x);
+    int y = std::move(x); // NOLINT(performance-move-const-arg) move-is-copy-for-int is the demo
     cout << x << ", " << y << '\n';
   }
   {
     cout << "\nmove is **move** for vector:\n";
     vector<int> x1{3, 3};
     auto x2 = std::move(x1);
-    cout << x2.size() << ", " << x1.size() << '\n';
+    cout << x2.size() << ", " << x1.size() << '\n'; // NOLINT(bugprone-use-after-move,clang-analyzer-cplusplus.Move) printing the moved-from size is the demo
   }
 }

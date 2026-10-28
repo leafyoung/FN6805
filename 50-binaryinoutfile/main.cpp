@@ -22,7 +22,8 @@ void test_binary() {
     auto str = "Hello World!"s;                                // 12 character
     size_t size = str.size();                                  // 12
     wf.write(reinterpret_cast<char *>(&size), sizeof(size_t)); // 12
-    wf.write(reinterpret_cast<char *>(&str[0]), size); // write 12 characters
+    wf.write(reinterpret_cast<char *>(&str[0]),
+             static_cast<streamsize>(size)); // write 12 characters
 
     size = 10;
     wf.write(reinterpret_cast<char *>(&size), sizeof(size_t)); // 10
@@ -54,7 +55,8 @@ void test_binary() {
 
     rf.read(reinterpret_cast<char *>(&size), sizeof(size_t)); // 12
     string str(size, 'a'); // 12 character long string
-    rf.read(reinterpret_cast<char *>(&str[0]), size); // read into it
+    rf.read(reinterpret_cast<char *>(&str[0]),
+            static_cast<streamsize>(size)); // read into it
     cout << str << '\n';
 
     rf.read(reinterpret_cast<char *>(&size), sizeof(size_t)); // 10

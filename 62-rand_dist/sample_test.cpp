@@ -14,7 +14,7 @@ struct Result {
 };
 
 // process
-Result produce(Param p) { return {0}; }
+Result produce(Param) { return {0}; }
 
 // test
 void test_produce() {

@@ -19,8 +19,9 @@ int main() {
   }
   auto end = steady_clock::now();
   cout << "end\n";
-  double time_taken = duration_cast<nanoseconds>(end - start).count() /
-                      static_cast<double>(1e9);
+  double time_taken =
+      static_cast<double>(duration_cast<nanoseconds>(end - start).count()) /
+      static_cast<double>(1e9);
 
   cout << time_taken << '\n';
 }

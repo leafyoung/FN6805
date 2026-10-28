@@ -7,7 +7,7 @@ const bool DEBUG = false;
 
 bool isclose(double a, double b, int power = -7);
 
-int get_payment_count(string ps);
+int get_payment_count(const string& ps);
 
 struct FixedRateBond {
   double face_value;

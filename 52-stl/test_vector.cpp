@@ -11,7 +11,7 @@ void concat_vector(size_t length) {
   x.resize(length * 2);
   cout << "x after resize: " << x.back() << '\n';
   // use next(), not x.back()
-  copy(y.begin(), y.end(), next(x.begin(), length));
+  copy(y.begin(), y.end(), next(x.begin(), static_cast<long>(length)));
   cout << "x after copy: " << x.back() << '\n';
 }
 

@@ -17,9 +17,9 @@ using std::cout;
 
 // --- Matrix multiply helpers -----------------------------------------------
 
-std::seed_seq seq{90128, 43021, 89427};
-std::mt19937_64 gen(seq);
-std::uniform_real_distribution<> dist(0.0, 10000.0);
+std::seed_seq seq{90128, 43021, 89427}; // NOLINT(bugprone-throwing-static-initialization) fixed seed; these initializers cannot actually throw
+std::mt19937_64 gen(seq);               // NOLINT(bugprone-throwing-static-initialization) demo RNG global
+std::uniform_real_distribution<> dist(0.0, 10000.0); // NOLINT(bugprone-throwing-static-initialization) demo distribution global
 
 using ELEM_TYPE = double;
 
@@ -149,7 +149,8 @@ int main() {
   }
 
   cout << "\n=== Array Sum (" << SUM_SIZE << "x" << SUM_SIZE << " int, "
-       << SUM_SIZE * SUM_SIZE * sizeof(ELEM_TYPE2) / (1024 * 1024)
+       << SUM_SIZE * SUM_SIZE * sizeof(ELEM_TYPE2) /
+           static_cast<size_t>(1024 * 1024)
        << " MB) ===\n";
   cout << "Both sum every element once, but in different order.\n\n";
 

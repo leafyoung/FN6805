@@ -6,7 +6,7 @@ using namespace std;
 
 using RateCurve = vector<tuple<int, double>>;
 
-const RateCurve IC{{41082, 0.0},
+const RateCurve IC{{41082, 0.0}, // NOLINT(bugprone-throwing-static-initialization) constant teaching curve; initializer cannot actually throw
                    {41083, 0.344720594377147},
                    {41085, 0.344720594377147},
                    {41092, 0.368368772605730},

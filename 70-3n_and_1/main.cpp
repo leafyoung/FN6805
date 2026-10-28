@@ -26,7 +26,7 @@ int three_n_plus_1_problem(unsigned int n, unsigned int num) {
     return -1;
   }
   if (n == 1) {
-    return num + 1;
+    return static_cast<int>(num + 1);
   }
   if (n % 2 == 0) {
     n /= 2;
@@ -38,7 +38,7 @@ int three_n_plus_1_problem(unsigned int n, unsigned int num) {
 
 // Show me what's the sequence
 bool three_n_plus_1_problem(unsigned int n, vector<int> &seq) {
-  seq.push_back(n);
+  seq.push_back(static_cast<int>(n));
   if (n == 0) { // 0 never reaches 1
     return false;
   }

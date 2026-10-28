@@ -52,7 +52,7 @@ ull fib_recur_mem(int n) {
   return fib_internal(n);
 }
 
-void test_fib(function<ull(int)> fib_fun, int n) {
+void test_fib(const function<ull(int)>& fib_fun, int n) {
   auto start = high_resolution_clock::now();
   auto i1 = fib_fun(n);
   auto end = high_resolution_clock::now();

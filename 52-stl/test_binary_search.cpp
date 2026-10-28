@@ -26,5 +26,6 @@ void test_binary_search() {
     cout << val << ": " << binary_search(v.begin(), v.end(), val) << '\n';
   }
 
-  cout << accumulate(v.begin(), v.end(), 0.0) / v.size() << '\n';
+  cout << accumulate(v.begin(), v.end(), 0.0) / static_cast<double>(v.size())
+       << '\n';
 }

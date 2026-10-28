@@ -88,12 +88,13 @@ void line_number_dynamic_stl(size_t current, vector<size_t> &line_numbers) {
   }
   const auto current_1 = current - 1;
   size_t i = 0;
-  generate(line_numbers.begin(), line_numbers.begin() + current - 1,
+  generate(line_numbers.begin(),
+           line_numbers.begin() + static_cast<long>(current - 1),
            [current_1, &i]() { return current_1 - i++; });
   line_numbers[current_1] = current;
   i = 1;
-  generate(line_numbers.begin() + current, line_numbers.end(),
-           [&i]() { return i++; });
+  generate(line_numbers.begin() + static_cast<long>(current),
+           line_numbers.end(), [&i]() { return i++; });
 }
 
 void print_vector(const vector<size_t> &vs, size_t high_location) {
@@ -108,14 +109,14 @@ void print_vector(const vector<size_t> &vs, size_t high_location) {
 }
 
 void test_line_number(
-    string msg, function<void(size_t, vector<size_t> &)> line_number_gen) {
+    const string& msg, const function<void(size_t, vector<size_t> &)>& line_number_gen) {
   cout << msg << '\n';
   auto lines_numbers = vector<size_t>(17, 0);
   auto current_test_cases = vector<size_t>{1, 2, 7, 12, 17};
-  for (size_t i = 0; i < current_test_cases.size(); ++i) {
-    cout << "Test: " << current_test_cases[i] << '\n';
-    line_number_gen(current_test_cases[i], lines_numbers);
-    print_vector(lines_numbers, current_test_cases[i]);
+  for (unsigned long current_test_case : current_test_cases) {
+    cout << "Test: " << current_test_case << '\n';
+    line_number_gen(current_test_case, lines_numbers);
+    print_vector(lines_numbers, current_test_case);
   }
   cout << '\n';
 }
@@ -136,15 +137,15 @@ void test_static() {
 
 void test_dynamic() {
   auto current_test_cases = vector<size_t>{1, 2, 7, 12, 17};
-  for (size_t i = 0; i < current_test_cases.size(); ++i) {
+  for (unsigned long current_test_case : current_test_cases) {
     auto lines_numbers1 = vector<size_t>(17, 0);
-    line_number_dynamic(current_test_cases[i], lines_numbers1);
+    line_number_dynamic(current_test_case, lines_numbers1);
 
     auto lines_numbers2 = vector<size_t>(17, 0);
-    line_number_dynamic_opt(current_test_cases[i], lines_numbers2);
+    line_number_dynamic_opt(current_test_case, lines_numbers2);
 
     auto lines_numbers3 = vector<size_t>(17, 0);
-    line_number_dynamic_stl(current_test_cases[i], lines_numbers3);
+    line_number_dynamic_stl(current_test_case, lines_numbers3);
 
     if (lines_numbers1 != lines_numbers2) {
       throw logic_error("line_number_dynamic_opt produces different output");
@@ -156,7 +157,7 @@ void test_dynamic() {
   cout << "line_number_dynamic tests passed!\n";
 }
 
-int main() {
+int main() { // NOLINT(bugprone-exception-escape) teaching main; let exceptions terminate
   test_line_number("line_number_static: "s, line_number_static);
   test_line_number("line_number_dynamic (BASELINE - with branching): "s, line_number_dynamic);
   test_line_number("line_number_dynamic_opt (OPTIMIZED - zero branches): "s, line_number_dynamic_opt);
