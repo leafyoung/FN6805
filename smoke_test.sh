@@ -72,6 +72,7 @@ FILTERS=()
 # YAML/jq dependency, and the rationale belongs next to the list.
 EXPECTED_BUILD_FAILURES=(
   "30-header-file"
+  "70-3n_and_1_test_drive"
   "72-multiple_inclusion"
 )
 
@@ -85,6 +86,9 @@ expected_failure_pattern() {
     # Both are the lesson; a typo-induced parse error is not.
     30-header-file | 72-multiple_inclusion)
       echo 'redefinition|multiple definition|duplicate symbol' ;;
+    # Student exercise: undeclared vector/cout until students add std::.
+    70-3n_and_1_test_drive)
+      echo "no template named 'vector'|undeclared identifier" ;;
     *) echo '' ;;
   esac
 }
