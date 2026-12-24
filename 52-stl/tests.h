@@ -18,3 +18,7 @@ void test_count();
 void test_for_each_parallel();
 // test_copy_if.h
 void test_copy_if();
+// test_recipes.cpp
+void test_search_all();
+void test_sum_of_products();
+void test_doubled();

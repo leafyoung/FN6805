@@ -9,7 +9,9 @@
 #include <vector>
 using namespace std;
 
-bool isclose(double a, double b, int power = -7) {
+// Named isclose_rel, not isclose: lec06 also teaches isclose(a, b, double tol), and two
+// isclose overloads with different third parameters make isclose(x, y) ambiguous.
+bool isclose_rel(double a, double b, int power = -7) {
   // return fabs(a - b) <= ((fabs(a) < fabs(b) ? fabs(b) : fabs(a)) *
   // numeric_limits<double>::epsilon());
   if (b == 0.0) {
@@ -19,18 +21,10 @@ bool isclose(double a, double b, int power = -7) {
 }
 
 size_t get_payment_count(const string& ps) {
-  if (ps == "A") {
-    return 1;
-  }
-  if (ps == "S") {
-    return 2;
-  }
-  if (ps == "Q") {
-    return 4;
-  }
-  if (ps == "M") {
-    return 12;
-  }
+  if (ps == "A") { return 1; }
+  if (ps == "S") { return 2; }
+  if (ps == "Q") { return 4; }
+  if (ps == "M") { return 12; }
   throw std::invalid_argument("unknown payment schedule: " + ps);
 }
 
@@ -38,7 +32,7 @@ struct FixedRateBond {
   double face_value;
   double coupon_rate;
   double maturity;
-  string ps;
+  string ps; // payment schedule: "A" 1, "S" 2, "Q" 4, "M" 12 a year
   double ytm;
 };
 
@@ -89,7 +83,7 @@ void test_bond_price_ytm() {
     cout << "Test PV\n";
     auto [pv, mac_duration, mod_duration, convexity] =
         test_print_bond_price_ytm({100, 0.06, 30, "A", 0.06});
-    isclose(pv, 100) ? ([]() { cout << "Test PV: PASS\n----\n"; }())
+    isclose_rel(pv, 100) ? ([]() { cout << "Test PV: PASS\n----\n"; }())
                      : throw logic_error("Sample bond test error");
   }
 
@@ -98,8 +92,8 @@ void test_bond_price_ytm() {
     cout << "Test convexity\n";
     auto [pv, mac_duration, mod_duration, convexity] =
         test_print_bond_price_ytm({1000, 0.08, 6, "S", 0.10});
-    (isclose(pv, 911.3674836) && isclose(mac_duration, 4.817782802) &&
-     isclose(mod_duration, 4.588364574) && isclose(convexity, 26.26239568))
+    (isclose_rel(pv, 911.3674836) && isclose_rel(mac_duration, 4.817782802) &&
+     isclose_rel(mod_duration, 4.588364574) && isclose_rel(convexity, 26.26239568))
         ? ([]() { cout << "Test convexity: PASS\n----\n"; }())
         : throw logic_error("Sample bond test failure");
   }
@@ -109,7 +103,7 @@ void test_bond_price_ytm() {
     cout << "Test mac_duration\n";
     auto [pv, mac_duration, mod_duration, convexity] =
         test_print_bond_price_ytm({1000, 0.05, 5, "A", 0.065});
-    isclose(mac_duration, 4.528943201)
+    isclose_rel(mac_duration, 4.528943201)
         ? ([]() { cout << "Test mac_duration: PASS\n----\n"; }())
         : throw logic_error("Sample bond test failure");
   }
@@ -137,8 +131,8 @@ void test_bond_price_ytm() {
          << ", approx_mod_convexity:" << approx_mod_convexity
          << ", approx_pv: " << approx_pv << ", diff: " << diff_percent * 100
          << "%\n";
-    // less than 1%.
-    isclose(approx_pv / pv, (pv1 / pv - 1), -1)
+    // relative error below 10% (power -1).
+    isclose_rel(approx_pv / pv, (pv1 / pv - 1), -1)
         ? ([]() {
             cout << "Test for modified duration and convexity: PASS\n----\n";
           }())

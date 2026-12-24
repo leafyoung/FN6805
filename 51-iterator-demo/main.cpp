@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <list>
+#include <string>
 #include <vector>
 using namespace std;
 
@@ -104,5 +105,18 @@ int main() {
       if (i + 1 < n_elem)
         advance(it, 2); // never step past end()
     }
+  }
+  // Demo: reverse a string, and erase with next() (Lecture 4 slide)
+  {
+    string s{"abc"};
+    string t;
+    t.insert(t.end(), s.rbegin(), s.rend()); // t is "cba"
+    cout << t << '\n';
+
+    vector<int> vv{1, 2, 3, 4, 5};
+    vv.erase(next(vv.begin(), vv.size() - 2)); // 1 2 3 5
+    for (int x : vv)
+      cout << x << ' ';
+    cout << '\n';
   }
 }

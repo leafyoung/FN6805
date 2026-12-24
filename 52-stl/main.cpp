@@ -33,4 +33,8 @@ int main() {
   test_for_each_parallel();
 
   test_copy_if();
+
+  test_search_all();
+  test_sum_of_products();
+  test_doubled();
 }

@@ -47,7 +47,7 @@ void line_number_dynamic_opt(size_t current, vector<size_t> &line_numbers) {
   //
   // 1. NO BRANCH MISPREDICTIONS:
   //    - Each loop has no conditional branches inside
-  //    - CPU can predict perfectly → no pipeline flushes
+  //    - CPU can predict perfectly -> no pipeline flushes
   //
   // 2. VECTORIZATION:
   //    - Compiler can SIMD-vectorize these simple loops
@@ -57,7 +57,7 @@ void line_number_dynamic_opt(size_t current, vector<size_t> &line_numbers) {
   //    - Three regions are explicit: left of current, current, right of current
   //    - Easy to understand and verify correctness
   //
-  // For n=17 elements: ~17 operations, 0 mispredictions → FAST
+  // For n=17 elements: ~17 operations, 0 mispredictions -> FAST
   //
   const auto current_1 = current - 1;
   const auto ln_size = line_numbers.size();
@@ -83,9 +83,7 @@ void line_number_dynamic_stl(size_t current, vector<size_t> &line_numbers) {
   // + Clear intent (generate sequences)
   // - Slightly more verbose due to lambda captures
   // - May be less familiar to beginners than raw loops
-  if (current > line_numbers.size()) {
-    line_numbers.resize(current);
-  }
+  // precondition: 1 <= current <= line_numbers.size(); unchecked, like the other versions
   const auto current_1 = current - 1;
   size_t i = 0;
   generate(line_numbers.begin(),

@@ -158,7 +158,7 @@ exactly one `main()`, and its `.cpp` files are never nested in subdirectories.
 - `34-return_with_move/` - Move semantics
 - `35-return_tuple/` - Returning multiple values with `std::tuple`
 - `36-line_number/` - `__LINE__`/`__FILE__` macros, STL exploration
-- `37-function-object/` - Functors and `operator()`
+- `37-function-wrapper/` - `std::function` (function wrapper), lambdas and `prepare()`
 - `40-fib_recursion/` - Recursion, memoization, lambdas
 - `50-binaryinoutfile/` - Binary file I/O, `reinterpret_cast`
 - `51-iterator-demo/` - Iterator categories and traversal
@@ -166,6 +166,7 @@ exactly one `main()`, and its `.cpp` files are never nested in subdirectories.
 - `54-fstream_demo/` - File stream operations
 - `60-constexpr/` - Compile-time computation
 - `62-rand_dist/` - Random number distributions
+- `63-seeded_simulation/` - Seeded N-trial simulation (lec06 recipe)
 - `64-bond_pricer/` - Structured bindings, tuples, financial math
 - `65-bond_pricer_full/` - Multi-file bond pricer (YTM, zero curve, rate curve)
 - `70-3n_and_1/` - Mathematical algorithms

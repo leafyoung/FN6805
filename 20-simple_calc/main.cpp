@@ -13,18 +13,26 @@ int main() {
 
   cout << "value x> ";
   cin >> x;
-  getline(cin, dummy);
-  if (cin.fail()) {
+  if (cin.fail()) { // nothing numeric, e.g. "abc"
     cout << "Unknown input for x\n";
     return 1; // non-zero: the program failed
+  }
+  getline(cin, dummy); // the rest of the line
+  if (!dummy.empty()) { // e.g. "O00000000" left by "1O00000000"
+    cout << "Unknown input for x\n";
+    return 1;
   }
 
   cout << "value y> ";
   cin >> y;
-  getline(cin, dummy);
-  if (cin.fail()) {
+  if (cin.fail()) { // nothing numeric, e.g. "abc"
     cout << "Unknown input for y\n";
     return 1; // non-zero: the program failed
+  }
+  getline(cin, dummy); // the rest of the line
+  if (!dummy.empty()) { // e.g. "O00000000" left by "1O00000000"
+    cout << "Unknown input for y\n";
+    return 1;
   }
 
   cout << "operator (+, -, *, /)> ";

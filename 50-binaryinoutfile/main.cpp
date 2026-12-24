@@ -5,6 +5,7 @@
 #include <iostream>
 #include <iterator>
 #include <list>
+#include <stdexcept>
 #include <string>
 #include <vector>
 using namespace std;
@@ -17,7 +18,11 @@ struct file_data {
 void test_binary() {
   cout << "test_binary()\n";
   {
+    // The path is relative to the repo root (the Makefile builds one binary there).
     ofstream wf("50-binaryinoutfile/out_test.dat", ios::out | ios::binary);
+    if (!wf) { // wrong working directory or path: stop with a message
+      throw runtime_error("cannot open 50-binaryinoutfile/out_test.dat for writing");
+    }
 
     auto str = "Hello World!"s;                                // 12 character
     size_t size = str.size();                                  // 12
@@ -51,7 +56,10 @@ void test_binary() {
 
   {
     ifstream rf("50-binaryinoutfile/out_test.dat", ios::binary);
-    size_t size;
+    if (!rf) {
+      throw runtime_error("cannot open 50-binaryinoutfile/out_test.dat for reading");
+    }
+    size_t size{0};
 
     rf.read(reinterpret_cast<char *>(&size), sizeof(size_t)); // 12
     string str(size, 'a'); // 12 character long string

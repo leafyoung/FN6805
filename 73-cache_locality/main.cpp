@@ -4,9 +4,16 @@
 // in 64-byte cache lines (8 doubles or 16 ints per line). Sequential (row-
 // major) access reuses each loaded line; strided (column-major) access wastes
 // most of every line fetched.
+//
+// Build with optimisation to see the gap:
+//   clang++ -O2 -Wmost -Werror --std=c++17 main.cpp -o cache_locality
+// At the course default flags (-g, no -O) loop overhead hides it: on one
+// Linux laptop the matrix gap was about 1% at -O0 and about 16x at -O2, and
+// the array-sum gap about 1.3x at -O0 and about 19x at -O2. Your numbers differ.
 
 #include <array>
 #include <chrono>
+#include <iomanip>
 #include <iostream>
 #include <numeric>
 #include <random>
@@ -115,6 +122,7 @@ long long sum_col_major() {
 // --- Main ------------------------------------------------------------------
 
 int main() {
+  cout << std::fixed << std::setprecision(2);
   // Large arrays on the static storage to avoid stack overflow
   static auto A{gen_arr<MATRIX_SIZE>()};
   static auto B{gen_arr<MATRIX_SIZE>()};
@@ -126,26 +134,26 @@ int main() {
           "column/row of B.\n\n";
 
   {
-    auto start = high_resolution_clock::now();
+    auto start = steady_clock::now();
     for (size_t i = 0; i < MAT_ITERATION; ++i)
       mult_col_wise<MATRIX_SIZE>(A, B, C);
-    auto stop = high_resolution_clock::now();
+    auto stop = steady_clock::now();
     auto avg =
-        static_cast<double>(duration_cast<nanoseconds>(stop - start).count()) /
+        static_cast<double>(duration_cast<microseconds>(stop - start).count()) /
         MAT_ITERATION;
     cout << "A * B   (B accessed column-wise, stride " << MATRIX_SIZE
-         << "): " << avg / 1e6 << " ms\n";
+         << "): " << avg << " us\n";
   }
   {
-    auto start = high_resolution_clock::now();
+    auto start = steady_clock::now();
     for (size_t i = 0; i < MAT_ITERATION; ++i)
       mult_row_wise<MATRIX_SIZE>(A, B, C);
-    auto stop = high_resolution_clock::now();
+    auto stop = steady_clock::now();
     auto avg =
-        static_cast<double>(duration_cast<nanoseconds>(stop - start).count()) /
+        static_cast<double>(duration_cast<microseconds>(stop - start).count()) /
         MAT_ITERATION;
-    cout << "A * B^T (B accessed row-wise,     stride 1): " << avg / 1e6
-         << " ms  << faster\n";
+    cout << "A * B^T (B accessed row-wise,     stride 1): " << avg
+         << " us  << faster\n";
   }
 
   cout << "\n=== Array Sum (" << SUM_SIZE << "x" << SUM_SIZE << " int, "
@@ -156,26 +164,26 @@ int main() {
 
   volatile long long sink = 0;
   {
-    auto start = high_resolution_clock::now();
+    auto start = steady_clock::now();
     for (size_t i = 0; i < SUM_ITERATION; ++i)
       sink += sum_row_major();
-    auto stop = high_resolution_clock::now();
+    auto stop = steady_clock::now();
     auto avg =
-        static_cast<double>(duration_cast<nanoseconds>(stop - start).count()) /
+        static_cast<double>(duration_cast<microseconds>(stop - start).count()) /
         SUM_ITERATION;
-    cout << "Row-major    (stride 1,  cache-friendly):   " << avg / 1e3
+    cout << "Row-major    (stride 1,  cache-friendly):   " << avg
          << " us\n";
   }
   {
-    auto start = high_resolution_clock::now();
+    auto start = steady_clock::now();
     for (size_t i = 0; i < SUM_ITERATION; ++i)
       sink += sum_col_major();
-    auto stop = high_resolution_clock::now();
+    auto stop = steady_clock::now();
     auto avg =
-        static_cast<double>(duration_cast<nanoseconds>(stop - start).count()) /
+        static_cast<double>(duration_cast<microseconds>(stop - start).count()) /
         SUM_ITERATION;
     cout << "Column-major (stride " << SUM_SIZE
-         << ", cache-unfriendly): " << avg / 1e3 << " us  << slower\n";
+         << ", cache-unfriendly): " << avg << " us  << slower\n";
   }
   (void)sink;
 }

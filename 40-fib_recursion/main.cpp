@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <functional>
+#include <iomanip>
 #include <iostream>
 #include <vector>
 
@@ -48,16 +49,21 @@ ull fib_recur_mem(int n) {
     temp[n] = fib_internal(n - 1) + fib_internal(n - 2);
     return temp[n];
   };
-
   return fib_internal(n);
 }
 
-void test_fib(const function<ull(int)>& fib_fun, int n) {
-  auto start = high_resolution_clock::now();
-  auto i1 = fib_fun(n);
-  auto end = high_resolution_clock::now();
-  auto d1 = duration_cast<nanoseconds>(end - start).count();
-  cout << i1 << ": " << d1 << " ns\n";
+// Time `runs` calls of fib_fun(n) with the Lecture 3 timing recipe.
+void test_fib(const function<ull(int)>& fib_fun, int n, int runs = 1000) {
+  ull sink = 0; // use the result: the optimizer keeps the calls
+  auto start = steady_clock::now();
+  for (int i = 0; i < runs; ++i) {
+    sink += fib_fun(n);
+  }
+  auto end = steady_clock::now();
+  auto us = duration_cast<microseconds>(end - start).count();
+  cout << fixed << setprecision(2);
+  cout << "fib(" << n << ") = " << sink / static_cast<ull>(runs) << ": "
+       << runs << " calls in " << static_cast<double>(us) << " us\n";
 }
 
 int main() {
@@ -82,16 +88,17 @@ int main() {
     test_fib(fib_recursive, 20);
     test_fib(fib_recur_mem, 20);
 
+    // naive recursion is slow from here on: time fewer calls
     test_fib(fib_linear, 30);
-    test_fib(fib_recursive, 30);
+    test_fib(fib_recursive, 30, 10);
     test_fib(fib_recur_mem, 30);
 
     test_fib(fib_linear, 40);
-    test_fib(fib_recursive, 40);
+    test_fib(fib_recursive, 40, 1);
     test_fib(fib_recur_mem, 40);
 
     test_fib(fib_linear, 45);
-    test_fib(fib_recursive, 45);
+    test_fib(fib_recursive, 45, 1);
     test_fib(fib_recur_mem, 45);
 
     // slow for naive recursion (fib(50) still fits in ull; overflow starts at n=93)
