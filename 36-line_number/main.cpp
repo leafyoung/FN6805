@@ -79,7 +79,6 @@ void line_number_dynamic_stl(size_t current, vector<size_t> &line_numbers) {
   // - More declarative/functional style
   //
   // Trade-offs:
-  // + Idiomatic modern C++
   // + Clear intent (generate sequences)
   // - Slightly more verbose due to lambda captures
   // - May be less familiar to beginners than raw loops

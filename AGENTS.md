@@ -163,17 +163,22 @@ exactly one `main()`, and its `.cpp` files are never nested in subdirectories.
 - `50-binaryinoutfile/` - Binary file I/O, `reinterpret_cast`
 - `51-iterator-demo/` - Iterator categories and traversal
 - `52-stl/` - STL containers (`vector`, `set`, `map`) and algorithms
+- `53-string_view/` - `std::string_view`: splitting a CSV line (lec07)
 - `54-fstream_demo/` - File stream operations
+- `55-span/` - `std::span` rolling mean (lec07, **C++20**; excluded from the root `make`)
+- `56-ranges/` - `std::ranges::sort` and view pipelines (lec07, **C++20**; excluded from the root `make`)
 - `60-constexpr/` - Compile-time computation
 - `62-rand_dist/` - Random number distributions
 - `63-seeded_simulation/` - Seeded N-trial simulation (lec06 recipe)
 - `64-bond_pricer/` - Structured bindings, tuples, financial math
 - `65-bond_pricer_full/` - Multi-file bond pricer (YTM, zero curve, rate curve)
+- `66-dual_number/` - Forward-mode AD for bond duration (lec07)
 - `70-3n_and_1/` - Mathematical algorithms
 - `70-3n_and_1_test_drive/` - Collatz student exercise (intentionally broken; students fix it)
 - `71-gcd/` - GCD algorithm
 - `72-multiple_inclusion/` - Preventing multiple inclusion with `#pragma once` (intentionally broken)
 - `73-cache_locality/` - Memory access patterns and cache efficiency
+- `74-topological_sort/` - Depth-first topological sort (lec07)
 
 ## Working on an Example
 

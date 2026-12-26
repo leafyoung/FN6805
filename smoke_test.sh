@@ -106,6 +106,14 @@ expected_exit_code() {
   esac
 }
 
+# 55-span and 56-ranges use C++20; the later --std flag wins.
+std_flag() {
+  case "$1" in
+    55-span | 56-ranges) echo '--std=c++20' ;;
+    *) echo '--std=c++17' ;;
+  esac
+}
+
 # --- wasm target (CPPBox classroom parity) -----------------------------------
 #
 # The CPPBox teaching IDE (~/devv/fin/classroom) compiles and runs student code
@@ -368,15 +376,15 @@ build_project() { # build_project <project> <binary> <log>
   SOURCE_COUNT=${#sources[@]}
 
   if [[ "$TARGET" == wasm ]]; then
-    { echo "# $WASM_CXX --sysroot=$WASM_SYSROOT $WASM_TARGET_FLAGS --std=c++17 ${sources[*]} -o $binary"; } >"$log"
+    { echo "# $WASM_CXX --sysroot=$WASM_SYSROOT $WASM_TARGET_FLAGS $(std_flag "$project") ${sources[*]} -o $binary"; } >"$log"
     # shellcheck disable=SC2086  # flag strings are intentionally word-split
-    "$WASM_CXX" "--sysroot=$WASM_SYSROOT" $WASM_TARGET_FLAGS --std=c++17 \
+    "$WASM_CXX" "--sysroot=$WASM_SYSROOT" $WASM_TARGET_FLAGS "$(std_flag "$project")" \
       "${sources[@]}" -o "$binary" >>"$log" 2>&1
     return
   fi
 
   # shellcheck disable=SC2086  # CXXFLAGS is intentionally word-split
-  "$CXX" $CXXFLAGS "${sources[@]}" -o "$binary" >"$log" 2>&1
+  "$CXX" $CXXFLAGS "$(std_flag "$project")" "${sources[@]}" -o "$binary" >"$log" 2>&1
 }
 
 # Runs the built binary in a disposable copy of its directory, so data files the
