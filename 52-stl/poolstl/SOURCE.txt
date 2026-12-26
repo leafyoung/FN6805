@@ -1,0 +1,3 @@
+poolSTL (header only), https://github.com/alugowski/poolSTL, commit 26d95b90aea7c36732a2df50df1c6fa26c96f93e.
+BSD-2-Clause OR MIT OR BSL-1.0 (see LICENSE-*.txt here).
+Used only on Apple, where libc++ has <execution> but no std::execution::par (see test_for_each_parallel.cpp).

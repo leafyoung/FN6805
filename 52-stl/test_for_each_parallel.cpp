@@ -1,6 +1,12 @@
 #include "tests.h"
 #include <algorithm>
 #include <execution>
+#if !defined(__cpp_lib_parallel_algorithm) && !defined(__wasi__)
+// libc++ (Apple, and the LLVM used for Windows native) ships <execution> without std::execution::par: poolSTL (header only,
+// vendored in poolstl/) fills it in. Not for WASM: it has no threads.
+#define POOLSTL_STD_SUPPLEMENT
+#include "poolstl/poolstl.hpp"
+#endif
 #include <iostream>
 #include <vector>
 
