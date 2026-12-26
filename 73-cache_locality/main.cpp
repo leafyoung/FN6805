@@ -23,12 +23,11 @@ std::uniform_real_distribution<> dist(0.0, 10000.0);
 
 using ELEM_TYPE = double;
 
-template <size_t N> auto gen_arr() {
-  array<array<ELEM_TYPE, N>, N> A{};
+// Fill in place: a 512x512 matrix is 2 MB, more than the 1 MB default stack of Windows.
+template <size_t N> void fill_arr(array<array<ELEM_TYPE, N>, N> &A) {
   for (size_t i = 0; i < N; ++i)
     for (size_t j = 0; j < N; ++j)
       A[i][j] = dist(gen);
-  return A;
 }
 
 // A * B: inner loop accesses B[k][j] with k varying -> column-wise, stride N
@@ -116,9 +115,9 @@ long long sum_col_major() {
 
 int main() {
   // Large arrays on the static storage to avoid stack overflow
-  static auto A{gen_arr<MATRIX_SIZE>()};
-  static auto B{gen_arr<MATRIX_SIZE>()};
-  static auto C{gen_arr<MATRIX_SIZE>()};
+  static array<array<ELEM_TYPE, MATRIX_SIZE>, MATRIX_SIZE> A, B, C;
+  fill_arr(A);
+  fill_arr(B);
 
   cout << "=== Matrix Multiply (" << MATRIX_SIZE << "x" << MATRIX_SIZE
        << " double) ===\n";
