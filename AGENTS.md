@@ -170,6 +170,7 @@ exactly one `main()`, and its `.cpp` files are never nested in subdirectories.
 - `64-bond_pricer/` - Structured bindings, tuples, financial math
 - `65-bond_pricer_full/` - Multi-file bond pricer (YTM, zero curve, rate curve)
 - `70-3n_and_1/` - Mathematical algorithms
+- `70-3n_and_1_test_drive/` - Collatz student exercise (intentionally broken; students fix it)
 - `71-gcd/` - GCD algorithm
 - `72-multiple_inclusion/` - Preventing multiple inclusion with `#pragma once` (intentionally broken)
 - `73-cache_locality/` - Memory access patterns and cache efficiency
@@ -189,10 +190,15 @@ Header files use `#pragma once` for include guards (see `30-header-file/` and `7
 
 ## Intentionally Uncompilable Examples
 
-The following projects are **intentionally broken** as teaching examples. They demonstrate what goes wrong when you put function definitions in header files. **Do not fix them** - the link errors are the lesson. They are listed in
+The following projects are **intentionally broken** as teaching examples (`70-3n_and_1_test_drive/` is a student exercise). Most demonstrate what goes wrong when you put function definitions in header files. **Do not fix them** - the link errors are the lesson. They are listed in
 `EXPECTED_BUILD_FAILURES` in `smoke_test.sh`, which reports them as `XFAIL`.
 
 - `30-header-file/` - Function definitions in `a_func.h` and `b_func.h` cause "multiple definition" linker errors when the headers are included from multiple translation units (`main.cpp` and `c_func.cpp`). The comment in `main.cpp` explains the issue.
+- `70-3n_and_1_test_drive/` - A **student exercise**: students must make it compile and
+  finish it. As shipped it lacks `using namespace std;` (`vector`/`cout` undeclared) and the
+  `three_n_plus_1_problem(n, seq)` overload is a stub that never fills `seq`. **Do not fix
+  it**; the working solution is `70-3n_and_1/`. Its expected diagnostic is a compile error
+  (`no template named 'vector'` / `undeclared identifier`), not a link error.
 - `72-multiple_inclusion/` - Function definition in `add.h` causes "multiple definition" linker error when included from both `main.cpp` and `use_add.cpp`. The `add.cpp.txt` file is provided as the fix students can apply (rename to `.cpp` and remove the definition from `add.h`). The comment in `main.cpp` explains the issue and the fix.
 
 ## Source Header Links

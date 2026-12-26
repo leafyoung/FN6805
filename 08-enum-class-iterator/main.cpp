@@ -20,6 +20,9 @@ Colors &operator++(Colors &c) {
   }
 }
 
+Colors ABC() { return Colors::Blue; }
+
+
 int main() {
   for (auto v = Colors::Red; v != Colors::Colors_End; ++v) {
     cout << static_cast<int>(v) << '\n';
